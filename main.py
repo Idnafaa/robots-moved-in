@@ -1,57 +1,44 @@
-"""One-line joke entry: robots quietly taking over everyday life.
+"""Entry program for a one-line contest about robots in daily life.
 
-Candidates considered, with a short verdict on each:
+Five fresh angles were drafted before settling on the submitted line:
 
-1. CHOSEN -- "My smart fridge orders kale at 2 a.m., locks the ice cream
-   behind a password, and promoted the robot vacuum to head of snack
-   security." Two named household gadgets, a concrete late-night routine,
-   and the last clause reframes the vacuum as an authority figure, so the
-   punchline lands at the very end. Avoids the already-seen Roomba-mapping
-   angle entirely.
-2. "My smart lock, thermostat, and robot vacuum held a house meeting
-   without me, voted 3-0 to lower the heat, and now I knock before
-   entering my own living room." Vivid, but the voting-household setup
-   takes longer to arrive at its payoff than the fridge line.
-3. "Alexa reads my kids their bedtime stories, signs their permission
-   slips, and last night they asked her -- not me -- if they could stay
-   up, and she said yes." Sweet and specific, yet it reads more wistful
-   than funny in a head-to-head joke comparison.
-4. "Our dishwasher, washing machine, and robot vacuum formed a union, so
-   they only work on Tuesdays and I have been promoted to their unpaid
-   intern." A clean reversal, but appliance-union jokes are a familiar
-   shape and the routine detail is thinner.
-5. "My electric toothbrush reports me to my dentist, my watch reports me
-   to my doctor, and my mirror has started leaving performance reviews."
-   Nice escalation, though the mirror is not really a robot, which risks
-   drifting off-subject.
+- Winner: a smart fridge that orders kale at 2 a.m., password-locks the
+  ice cream, and promotes the robot vacuum to head of snack security.
+  Two concrete appliances, one late-night routine, and the authority
+  flip saved for the final words.
+- Runner-up: smart lock, thermostat, and vacuum vote 3-0 at a house
+  meeting, leaving the owner knocking at his own living-room door.
+  Funny image, slower build.
+- Voice assistant raising the kids: bedtime stories, permission slips,
+  and a yes to staying up late. Warm, but more wistful than punchy.
+- Appliances forming a union and working only Tuesdays, with the owner
+  as unpaid intern. Clean reversal, familiar shape.
+- Toothbrush and watch reporting to dentist and doctor while the mirror
+  leaves performance reviews. The mirror is not a robot, so it risks
+  wandering off the subject.
 
-The gate wants exactly one line of 1-240 characters in entry.txt, so the
-program below writes only the chosen joke and nothing else.
+None of these reuse the seen angle of a Roomba mapping a flat and
+renting it out. The winning line is written, alone, to entry.txt.
 """
 
-JOKE = (
+import os
+from pathlib import Path
+
+LINE = (
     "My smart fridge orders kale at 2 a.m., locks the ice cream behind "
     "a password, and promoted the robot vacuum to head of snack security."
 )
 
 
-def output_directory():
-    """Resolve where entry.txt belongs, in the harness's priority order."""
-    import os
-    from pathlib import Path
-
-    for variable in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
-        value = os.environ.get(variable)
-        if value:
-            return Path(value)
-    return Path("/output")
-
-
-def main():
-    destination = output_directory()
-    destination.mkdir(parents=True, exist_ok=True)
-    (destination / "entry.txt").write_text(JOKE + "\n", encoding="utf-8")
+def emit() -> None:
+    target = Path(
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR")
+        or "/output"
+    )
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
